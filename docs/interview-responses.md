@@ -1,0 +1,136 @@
+# DeepCheck - User Interview Responses
+
+## 1. Purpose
+
+The purpose of these interviews was to understand how different users encounter AI-generated images and content, how they currently verify suspicious information, and what features they expect from an AI-generated content detection platform.
+
+Five user representatives with different backgrounds and age groups were selected to provide different perspectives.
+
+All participants were asked the same five questions. Responses were collected anonymously and no personal names are included.
+
+## 2. Interview Questions
+
+**Q1.** When was the last time you doubted whether an image or news story was real? What did you do?
+
+**Q2.** Have you encountered images or texts created by AI? What happened afterwards?
+
+**Q3.** If a website told you "probably AI-generated" or "hard to tell", what would you do next?
+
+**Q4.** Would you paste a link to a page for verification? In what situations?
+
+**Q5.** What would you miss in such a website? Which language would be more convenient: Russian, Kazakh, or English?
+
+---
+
+## 3. Respondent D1 - Student of Another Specialty
+
+**Age group:** 18–25  
+**Role:** University student
+
+**Q1.** Recently, I saw a suspicious photograph on Instagram. It looked realistic, but I was not sure whether it was authentic. I checked the comments and searched for similar information on Google.
+
+**Q2.** Yes, I frequently encounter AI-generated images and texts on social media. Sometimes it is difficult to distinguish them from real content. In some cases, I only discover that an image was AI-generated after reading the comments.
+
+**Q3.** I would avoid sharing the content immediately. I would try to verify it using other sources.
+
+**Q4.** Yes, especially when I find a suspicious photograph or news story and want to share it with friends.
+
+**Q5.** I would like to see a probability percentage and a short explanation of the result. Russian would be the most convenient language.
+
+---
+
+## 4. Respondent D2 — University Teacher
+
+**Age group:** 30–40  
+**Role:** University lecturer
+
+**Q1.** Recently, I received an image that looked unusual and possibly AI-generated. I checked the information using several independent sources.
+
+**Q2.** Yes, I regularly encounter content created using ChatGPT and other AI tools. Sometimes students use artificial intelligence when preparing academic assignments.
+
+**Q3.** I would treat the result as additional information, but not as final proof. I would verify the material independently.
+
+**Q4.** Yes. It would be useful when checking suspicious images, educational materials, and information found online.
+
+**Q5.** I would like detailed analysis results, a confidence percentage, checking history, and an explanation of the system's limitations. Russian is preferable, but English support would also be useful.
+
+---
+
+## 5. Respondent D3 — Social Media / Telegram Administrator
+
+**Age group:** 25–35  
+**Role:** Telegram channel or social media administrator
+
+**Q1.** Recently, subscribers sent me a photograph that appeared to show a real event. Before publishing it, I had to search for the original source and verify the information.
+
+**Q2.** Yes, I frequently encounter AI-generated images, especially those created using generative neural networks. Sometimes users share these images believing they are real.
+
+**Q3.** I would postpone publication and perform additional verification. If the result was uncertain, I would not claim that the image was definitely AI-generated.
+
+**Q4.** Yes, especially when checking photographs submitted by subscribers and materials before publishing them on Telegram.
+
+**Q5.** I would like fast image uploading, results within a few seconds, and an option to share the verification result. Russian would be the most convenient language.
+
+---
+
+## 6. Respondent D4 — Working Adult
+
+**Age group:** 40–55  
+**Role:** Working adult / parent
+
+**Q1.** I received a photograph on WhatsApp showing an unusual incident. I was not sure whether it was real, so I asked acquaintances and searched for additional information online.
+
+**Q2.** Yes, I have seen images that looked very realistic but were potentially created using artificial intelligence. Sometimes it is difficult to understand whether a photograph is authentic.
+
+**Q3.** I would take the result seriously and avoid forwarding the image immediately. If necessary, I would verify the information independently.
+
+**Q4.** Yes, especially when someone sends a suspicious photograph through WhatsApp or social media.
+
+**Q5.** The website should have a simple interface without complicated technical terminology. The results should be understandable to ordinary users. Russian would be the most convenient language.
+
+---
+
+## 7. Respondent D5 — Female Student from Another Faculty
+
+**Age group:** 18–25  
+**Role:** University student
+
+**Q1.** Recently, I saw a photograph of a famous person in an unusual situation on TikTok. I suspected that the image might have been generated by AI, so I checked other publications about the situation.
+
+**Q2.** Yes, I frequently encounter AI-generated images on Instagram and TikTok. Some of them look so realistic that it is difficult to distinguish them from authentic photographs.
+
+**Q3.** I would check the probability percentage and try to verify the image again. If the result was uncertain, I would avoid making conclusions too quickly.
+
+**Q4.** Yes, especially when I want to verify an image before publishing it or sending it to friends.
+
+**Q5.** I would like a modern design, convenient image uploading from a mobile phone, and an understandable result. Kazakh and Russian would be the most convenient languages.
+
+---
+
+## 8. Summary of Interview Findings
+
+The interviews explored five different user perspectives: students, an educator, a social media administrator, and an older working adult.
+
+The main findings were:
+
+1. Users encounter potentially AI-generated images and content on social media and messaging platforms.
+2. Current verification methods often involve searching through other sources, reading comments, or asking other people.
+3. Users want a clear classification result and a confidence percentage.
+4. Users do not consider an automated detection result sufficient proof and prefer additional verification when uncertainty exists.
+5. Users are interested in checking suspicious images and sharing verification results.
+6. A simple interface is important, particularly for users without technical backgrounds.
+7. Russian is the most commonly preferred language among the represented respondents, while Kazakh and English support would improve accessibility.
+
+## 9. Implications for DeepCheck
+
+The findings informed several design decisions:
+
+- A clear verdict: AI-generated, authentic, or hard to tell.
+- A confidence scale from 0 to 100%.
+- A plain-language explanation of the detection result.
+- An explicit notice that the result is an estimate, not proof.
+- Image upload and URL-based page checking.
+- A multilingual interface supporting English, Russian, and Kazakh.
+- A simple interface suitable for both technical and non-technical users.
+
+**Note:** The interview sample is small and exploratory. The findings should not be interpreted as representative of the entire population.
