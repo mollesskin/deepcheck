@@ -61,7 +61,7 @@ The three detectors are ready-made models from Hugging Face. We did not train th
 The first full version was made as a draft outside this repository. From 28 December 2026
 we add it part by part. Before a part is merged, its owner reads the code, runs it,
 fixes what is wrong and can explain it; another team member reviews the pull request.
-Commits with such code have the line "Co-Authored-By: Claude".
+Such parts are listed in this log and in the pull requests.
 
 ## What the team did itself
 - Idea, audience, feature list, choice of design and texts.
