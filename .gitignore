@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-# .venv/
-# __pycache__/
-# *.pyc
-# .DS_Store
-# ml/data/
-# ml/checkpoints/
-# ml/runs/
-
 # Python / Environment
 __pycache__/
 .env
@@ -31,12 +22,11 @@ models/checkpoints/
 .vscode/
 .idea/
 .DS_Store
-=======
-.venv/
-__pycache__/
 *.pyc
-.DS_Store
 ml/data/
 ml/checkpoints/
 ml/runs/
->>>>>>> 34ebeebbfb97ad95e165c6aa194c3fd0e424ed5f
+
+# Downloaded models and test photos stay on the computer
+/models/
+/data/
