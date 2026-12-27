@@ -11,6 +11,7 @@ from detectors import analyze, load_all
 from explain import build_explanation
 from pydantic import BaseModel
 from site_scanner import ScanError, scan_site
+from heatmap import build_heatmap
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import Request
@@ -242,6 +243,48 @@ def scan_url(body: ScanRequest, request: Request):
     result["checked_at"] = datetime.now(timezone.utc).isoformat()
     result["message"] = "The result is an estimate, not proof."
     return result
+
+
+# --------------------------------------------------------------------- heat map
+
+def verdict_of(probability):
+    if probability >= AI_THRESHOLD:
+        return "ai"
+    if probability <= REAL_THRESHOLD:
+        return "real"
+    return "uncertain"
+
+
+@app.post("/heatmap")
+def heatmap(request: Request, image: UploadFile = File(...)):
+    """Show which parts of a picture push the answer towards "AI"."""
+    limit_checks(request)
+    started = perf_counter()
+    data = image.file.read(MAX_FILE_SIZE + 1)
+    if len(data) > MAX_FILE_SIZE:
+        raise HTTPException(status_code=413, detail={"code": "frame_too_large"})
+    try:
+        with Image.open(BytesIO(data)) as source:
+            if source.format not in ALLOWED_FORMATS:
+                raise ValueError("format")
+            picture = source.convert("RGB")
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        raise HTTPException(status_code=400, detail={"code": "bad_frame"})
+
+    try:
+        probability, per_model = analyze(picture)
+        prediction = verdict_of(probability)
+        result = build_heatmap(picture, per_model, prediction)
+    except Exception:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail={"code": "model_failed"})
+
+    return {
+        "prediction": prediction,
+        "ai_probability": round(probability, 4),
+        **result,
+        "processing_time_ms": round((perf_counter() - started) * 1000, 2),
+    }
 
 
 # The website itself. Mounted last, so the API routes above win.
