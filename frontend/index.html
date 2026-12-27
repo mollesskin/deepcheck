@@ -18,6 +18,7 @@
   <script src="heat.js" defer></script>
   <script src="script.js" defer></script>
   <script src="checks.js" defer></script>
+  <script src="landing.js" defer></script>
 </head>
 <body>
   <canvas id="cipherReachBackground" aria-hidden="true"></canvas>
@@ -30,6 +31,10 @@
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
+        <a href="#orgs" data-i18n="navExams">Organisations</a>
+        <a href="#path" data-i18n="navPath">How it works</a>
+        <a href="#extension" data-i18n="navExt">Extension</a>
+        <a href="#plans" data-i18n="navPlans">Pricing</a>
         <a href="#faq" data-i18n="navFaq">FAQ</a>
 
         <div class="language-switcher">
@@ -58,6 +63,7 @@
           <p class="hero-description" data-i18n="heroDescription"></p>
           <div class="hero-buttons">
             <a class="button button-record" href="#check" data-open="call"><i aria-hidden="true"></i><span data-i18n="heroStart">Start recording</span></a>
+            <a class="button button-soft" href="#orgs" data-i18n="heroUni">For universities</a>
           </div>
           <a class="hero-more" href="#check" data-open="image"><span data-i18n="heroMore"></span><span data-icon="arrow" aria-hidden="true"></span></a>
         </div>
@@ -405,6 +411,177 @@
       </div>
     </section>
 
+    <section class="exam-section" id="orgs">
+      <div class="exam-box section-wide" id="orgBox">
+        <div class="org-bar">
+          <div class="segmented" role="group">
+            <button type="button" data-org="0" aria-pressed="true"><span data-icon="academic" aria-hidden="true"></span><span data-i18n="orgUni"></span></button>
+            <button type="button" data-org="1" aria-pressed="false"><span data-icon="authority" aria-hidden="true"></span><span data-i18n="orgCo"></span></button>
+          </div>
+          <div class="org-arrows">
+            <button type="button" data-org-step="-1" data-i18n-label="orgPrev"><span data-icon="arrow" aria-hidden="true"></span></button>
+            <button type="button" data-org-step="1" data-i18n-label="orgNext"><span data-icon="arrow" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="org-track" id="orgTrack">
+          <div class="org-slide">
+        <div class="exam-copy">
+          <h2 data-i18n="exTitle"></h2>
+          <p data-i18n="exText"></p>
+          <ul class="exam-list"><li><span data-icon="urgency" aria-hidden="true"></span><div><strong data-i18n="ex1t"></strong><p data-i18n="ex1d"></p></div></li><li><span data-icon="photoBig" aria-hidden="true"></span><div><strong data-i18n="ex2t"></strong><p data-i18n="ex2d"></p></div></li><li><span data-icon="docBig" aria-hidden="true"></span><div><strong data-i18n="ex3t"></strong><p data-i18n="ex3d"></p></div></li><li><span data-icon="academic" aria-hidden="true"></span><div><strong data-i18n="ex4t"></strong><p data-i18n="ex4d"></p></div></li></ul>
+          <a class="button button-record" href="#check" data-open="call" data-call-kind="exam"><i aria-hidden="true"></i><span data-i18n="exButton"></span></a>
+        </div>
+        <figure class="exam-room">
+          <figcaption><span data-i18n="exRoom"></span><span class="example-tag" data-i18n="exampleTag"></span></figcaption>
+          <div class="seats" aria-hidden="true"><div class="seat seat-1 is-ok"><img src="assets/photos/seat-1.jpg" alt="" loading="lazy"><span data-i18n="exCalm"></span></div><div class="seat seat-2 is-bad"><img src="assets/photos/seat-2.jpg" alt="" loading="lazy"><span data-i18n="sig_changed"></span></div><div class="seat seat-3 is-ok"><img src="assets/photos/seat-3.jpg" alt="" loading="lazy"><span data-i18n="exCalm"></span></div><div class="seat seat-4 is-ok"><img src="assets/photos/seat-4.jpg" alt="" loading="lazy"><span data-i18n="exCalm"></span></div><div class="seat seat-5 is-dark"><span data-icon="dark" aria-hidden="true"></span><span data-i18n="f4"></span></div><div class="seat seat-6 is-frozen"><img src="assets/photos/seat-6.jpg" alt="" loading="lazy"><span data-i18n="sig_frozen"></span></div></div>
+        </figure>
+          </div>
+          <div class="org-slide" inert>
+        <div class="exam-copy">
+          <h2 data-i18n="coTitle"></h2>
+          <p data-i18n="coText"></p>
+          <ul class="exam-list"><li><span data-icon="face" aria-hidden="true"></span><div><strong data-i18n="co1t"></strong><p data-i18n="co1d"></p></div></li><li><span data-icon="photoBig" aria-hidden="true"></span><div><strong data-i18n="ex2t"></strong><p data-i18n="co2d"></p></div></li><li><span data-icon="docBig" aria-hidden="true"></span><div><strong data-i18n="ex3t"></strong><p data-i18n="ex3d"></p></div></li><li><span data-icon="authority" aria-hidden="true"></span><div><strong data-i18n="co4t"></strong><p data-i18n="ex4d"></p></div></li></ul>
+          <a class="button button-record" href="#check" data-open="call" data-call-kind="interview"><i aria-hidden="true"></i><span data-i18n="coButton"></span></a>
+        </div>
+        <figure class="exam-room interview">
+          <figcaption><span data-i18n="coRoom"></span><span class="example-tag" data-i18n="exampleTag"></span></figcaption>
+          <div class="interview-main" aria-hidden="true">
+            <img src="assets/photos/candidate.jpg" alt="" loading="lazy"><div class="face-frame"><i></i></div>
+            <span class="interview-check"><i></i><span data-i18n="coNow"></span></span>
+            <span class="interview-self"><img src="assets/photos/recruiter.jpg" alt="" loading="lazy"></span>
+          </div>
+          <div class="push push-violet" aria-hidden="true"><span data-icon="face" aria-hidden="true"></span><div><small>DeepCheck · <span data-i18n="phNow"></span></small><strong data-i18n="sig_face"></strong><p data-i18n="coPush"></p></div></div>
+        </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="path-section section-wrap" id="path">
+      <div class="section-heading"><h2 class="big-title" data-i18n="pathTitle"></h2><p data-i18n="pathText"></p></div>
+      <div class="path" id="pathBox">
+        <svg class="path-line" id="pathLine" aria-hidden="true"><path class="path-dots"/><path class="path-done"/></svg>
+        <svg class="mascot" id="mascot" viewBox="0 0 200 200" data-mood="calm" aria-hidden="true"><defs><radialGradient id="dcBall" cx=".45" cy=".38" r=".68"><stop offset=".45" stop-color="#fff"/><stop offset=".82" stop-color="#dbe6ff"/><stop offset="1" stop-color="#9db6f2"/></radialGradient><radialGradient id="dcIris" cx=".5" cy=".7" r=".62"><stop offset="0" stop-color="#6fdcff"/><stop offset=".6" stop-color="#2a86f5"/><stop offset="1" stop-color="#123c9e"/></radialGradient><linearGradient id="dcRim" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#6f9bff"/><stop offset=".45" stop-color="#2450e6"/><stop offset="1" stop-color="#10248c"/></linearGradient><linearGradient id="dcBeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc36b"/><stop offset="1" stop-color="#f27f2a"/></linearGradient></defs><image class="m-crest" href="assets/mascot-crest.webp" width="200" height="200"/><g stroke-linecap="round" fill="none"><path d="M78 180v9M78 188l-9 6M78 188l9 6M78 188v8" stroke="#d9661a" stroke-width="8"/><path d="M78 179v9M77.5 187l-8.5 5.5M77.5 187l8.5 5.5M77.5 187v7.5" stroke="#ff9f45" stroke-width="5.6"/></g><g stroke-linecap="round" fill="none"><path d="M122 180v9M122 188l-9 6M122 188l9 6M122 188v8" stroke="#d9661a" stroke-width="8"/><path d="M122 179v9M121.5 187l-8.5 5.5M121.5 187l8.5 5.5M121.5 187v7.5" stroke="#ff9f45" stroke-width="5.6"/></g><image href="assets/mascot-body.webp" width="200" height="200"/><circle cx="64" cy="106" r="33" fill="url(#dcBall)"/><circle cx="136" cy="106" r="33" fill="url(#dcBall)"/><g class="m-pupils"><circle cx="72" cy="107" r="21" fill="url(#dcIris)"/><circle cx="72" cy="107" r="21" fill="none" stroke="#0d2a78" stroke-width="1.6"/><circle cx="72" cy="107" r="14.5" fill="#070b22"/><circle cx="78" cy="98" r="6" fill="#fff"/><circle cx="65.5" cy="115" r="2.8" fill="#fff" opacity=".85"/><circle cx="128" cy="107" r="21" fill="url(#dcIris)"/><circle cx="128" cy="107" r="21" fill="none" stroke="#0d2a78" stroke-width="1.6"/><circle cx="128" cy="107" r="14.5" fill="#070b22"/><circle cx="134" cy="98" r="6" fill="#fff"/><circle cx="121.5" cy="115" r="2.8" fill="#fff" opacity=".85"/></g><g fill="none"><path d="M165 139 182 158" stroke="#0c1c70" stroke-width="15" stroke-linecap="round"/><path d="M165 137.5 181.5 156" stroke="url(#dcRim)" stroke-width="12" stroke-linecap="round"/><path d="M170 140 180 151" stroke="#a9c4ff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><circle cx="64" cy="107.4" r="34.5" stroke="#0c1c70" stroke-width="10.5"/><circle cx="64" cy="106" r="34.5" stroke="url(#dcRim)" stroke-width="9.5"/><path d="M33.5 91A34.5 34.5 0 0 1 68 71.6" stroke="#cfdeff" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="136" cy="107.4" r="34.5" stroke="#0c1c70" stroke-width="10.5"/><circle cx="136" cy="106" r="34.5" stroke="url(#dcRim)" stroke-width="9.5"/><path d="M105.5 91A34.5 34.5 0 0 1 140 71.6" stroke="#cfdeff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M95.500 96q4.500-4 9 0" stroke="#2450e6" stroke-width="8"/><path d="M96 93.500q4-3 8 0" stroke="#a9c4ff" stroke-width="2.200" stroke-linecap="round"/></g><g class="m-calm"><path d="M88 134Q100 149 112 134Z" fill="#c9581a"/><path d="M84 134Q92 117 100 116Q108 117 116 134Q100 142 84 134Z" fill="url(#dcBeak)"/><path d="M94 125q2-5 6-6" stroke="#ffe3b5" stroke-width="2.400" stroke-linecap="round" fill="none"/></g><g class="m-happy"><path d="M86 134H114Q113 159 100 160Q87 159 86 134Z" fill="#e06d1f"/><path d="M89.500 135H110.500Q109 155 100 156Q91 155 89.500 135Z" fill="#6d1733"/><path d="M92 150Q100 143 108 150Q105 155 100 156Q95 155 92 150Z" fill="#ff7f90"/><path d="M84 134Q92 117 100 116Q108 117 116 134Q100 142 84 134Z" fill="url(#dcBeak)"/><path d="M94 125q2-5 6-6" stroke="#ffe3b5" stroke-width="2.400" stroke-linecap="round" fill="none"/></g><g class="m-alert"><path d="M87 136Q88 118 100 117Q112 118 113 136Q112 153 100 153Q88 153 87 136Z" fill="url(#dcBeak)"/><ellipse cx="100" cy="138" rx="7" ry="9" fill="#6d1733"/><path d="M42 63 70 55M158 63 130 55" stroke="#0c1c70" stroke-width="8" stroke-linecap="round"/></g></svg>
+        <article class="step" data-step="1">
+          <div class="step-talk">
+            <span class="step-kicker" data-i18n="s1k"></span>
+            <h3 data-i18n="s1t"></h3>
+            <div class="bubble"><p data-i18n="s1d"></p><p class="bubble-more" data-more role="status"></p></div>
+            <div class="chips">
+              <button type="button" data-answer="s1a1" aria-pressed="false" data-i18n="s1q1"></button>
+              <button type="button" data-answer="s1a2" aria-pressed="false" data-i18n="s1q2"></button>
+            </div>
+          </div>
+          <span class="step-dot" aria-hidden="true">1</span>
+          <div class="step-show" aria-hidden="true"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-tabs"><b><span data-icon="videoBig" aria-hidden="true"></span>Google Meet</b><b class="is-on">DeepCheck</b></div><div class="win-body win-people"><span class="tile"><img src="assets/photos/friend.jpg" alt="" loading="lazy"></span><span class="tile"><img src="assets/photos/teammate.jpg" alt="" loading="lazy"></span></div></div></div>
+        </article>
+        <article class="step" data-step="2">
+          <div class="step-talk">
+            <span class="step-kicker" data-i18n="s2k"></span>
+            <h3 data-i18n="s2t"></h3>
+            <div class="bubble"><p data-i18n="s2d"></p><p class="bubble-more" data-more role="status"></p></div>
+            <div class="chips">
+              <button type="button" data-answer="s2a1" aria-pressed="false" data-i18n="s2q1"></button>
+              <button type="button" data-answer="s2a2" aria-pressed="false" data-i18n="s2q2"></button>
+            </div>
+          </div>
+          <span class="step-dot" aria-hidden="true">2</span>
+          <div class="step-show" aria-hidden="true"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-body win-start"><span class="big-rec"><i></i></span><b data-i18n="callStart"></b></div></div></div>
+        </article>
+        <article class="step" data-step="3">
+          <div class="step-talk">
+            <span class="step-kicker" data-i18n="s3k"></span>
+            <h3 data-i18n="s3t"></h3>
+            <div class="bubble"><p data-i18n="s3d"></p><p class="bubble-more" data-more role="status"></p></div>
+            <div class="chips">
+              <button type="button" data-answer="s3a1" aria-pressed="false" data-i18n="s3q1"></button>
+              <button type="button" data-answer="s3a2" aria-pressed="false" data-i18n="s3q2"></button>
+            </div>
+          </div>
+          <span class="step-dot" aria-hidden="true">3</span>
+          <div class="step-show" aria-hidden="true"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-body win-call"><span class="tile"><img src="assets/photos/vlogger.jpg" alt="" loading="lazy"></span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="rec"><i></i><span data-i18n="recBadge"></span></span></div></div></div>
+        </article>
+        <article class="step" data-step="4">
+          <div class="step-talk">
+            <span class="step-kicker" data-i18n="s4k"></span>
+            <h3 data-i18n="s4t"></h3>
+            <div class="bubble"><p data-i18n="s4d"></p><p class="bubble-more" data-more role="status"></p></div>
+            <div class="chips">
+              <button type="button" data-answer="s4a1" aria-pressed="false" data-i18n="s4q1"></button>
+              <button type="button" data-answer="s4a2" aria-pressed="false" data-i18n="s4q2"></button>
+            </div>
+          </div>
+          <span class="step-dot" aria-hidden="true">4</span>
+          <div class="step-show" aria-hidden="true"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-body win-call"><span class="tile"><img src="assets/photos/wide-director.jpg" alt="" loading="lazy"></span><div class="push push-red is-shown"><span data-icon="alert" aria-hidden="true"></span><div><small>DeepCheck · <span data-i18n="phNow"></span></small><strong data-i18n="sig_code"></strong><p data-i18n="do_back"></p></div></div></div></div></div>
+        </article>
+        <article class="step" data-step="5">
+          <div class="step-talk">
+            <span class="step-kicker" data-i18n="s5k"></span>
+            <h3 data-i18n="s5t"></h3>
+            <div class="bubble"><p data-i18n="s5d"></p><p class="bubble-more" data-more role="status"></p></div>
+            <div class="chips">
+              <button type="button" data-answer="s5a1" aria-pressed="false" data-i18n="s5q1"></button>
+              <button type="button" data-answer="s5a2" aria-pressed="false" data-i18n="s5q2"></button>
+            </div>
+          </div>
+          <span class="step-dot" aria-hidden="true">5</span>
+          <div class="step-show" aria-hidden="true"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-body win-report"><b data-i18n="phReport"></b><ol><li><time>0:12</time><span data-i18n="sig_authority"></span></li><li><time>0:58</time><span data-i18n="sig_secrecy"></span></li><li><time>1:24</time><span data-i18n="sig_code"></span></li></ol><span class="win-pdf" data-i18n="sumPdf"></span></div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ext-section section-wrap" id="extension">
+      <div class="section-heading"><h2 class="big-title" data-i18n="extTitle"></h2><p data-i18n="extText"></p></div>
+      <div class="ext-grid">
+        <div class="ext-cards">
+          <article><span data-icon="photoBig" aria-hidden="true"></span><div><h3 data-i18n="extCheck"></h3><p data-i18n="extCheckText"></p><span class="keys"><kbd><span data-alt>Alt</span></kbd><kbd>Shift</kbd><kbd>D</kbd></span></div></article>
+          <article><span data-icon="record" aria-hidden="true"></span><div><h3 data-i18n="extRec"></h3><p data-i18n="extRecText"></p><span class="keys"><kbd><span data-alt>Alt</span></kbd><kbd>Shift</kbd><kbd>R</kbd></span></div></article>
+          <a class="button button-primary button-big" href="extension.zip" download data-i18n="extGet"></a>
+          <details class="ext-how"><summary data-i18n="extHow"></summary><ol><li data-i18n="extH1"></li><li data-i18n="extH2"></li><li data-i18n="extH3"></li><li data-i18n="extH4"></li></ol></details>
+        </div>
+        <div class="win ext-demo" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><img src="assets/logo-mark.webp" alt="" width="22" height="22"></div>
+          <div class="win-body">
+            <div class="ext-shot ext-ai"><img src="assets/call-face.jpg" alt=""><i class="ext-heat"></i><b class="ext-label is-ai"><span data-i18n="chipAI"></span> 100%</b></div>
+            <div class="ext-shot ext-real"><img src="assets/photos/teammate.jpg" alt="" loading="lazy"><b class="ext-label is-real" data-i18n="extReal"></b></div>
+            <div class="ext-shot ext-video"><img src="assets/photos/vlogger.jpg" alt="" loading="lazy"><span data-icon="videoBig" aria-hidden="true"></span><b class="ext-label is-real" data-i18n="extReal"></b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans-section section-wrap" id="plans">
+      <div class="section-heading"><h2 class="big-title" data-i18n="plansTitle"></h2><p data-i18n="plansText"></p></div>
+      <div class="segmented plan-tabs" role="group">
+        <button type="button" data-plans="self" aria-pressed="true" data-i18n="planSelf"></button>
+        <button type="button" data-plans="org" aria-pressed="false" data-i18n="planOrg"></button>
+      </div>
+      <div class="plans" id="plansSelf">
+          <article class="plan ">
+            <h3 data-i18n="p1n"></h3><p class="plan-who" data-i18n="p1w"></p>
+            <p class="plan-price"><strong>0 ₸</strong></p>
+            <ul><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p1a"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p1b"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p1c"></span></li></ul>
+          </article>
+          <article class="plan plan-main">
+            <h3 data-i18n="p2n"></h3><p class="plan-who" data-i18n="p2w"></p>
+            <p class="plan-price"><strong>1 490 ₸</strong> <span data-i18n="perMonth"></span></p>
+            <ul><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p2a"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p2b"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p2c"></span></li></ul>
+          </article>
+      </div>
+      <div class="plans hidden" id="plansOrg">
+          <article class="plan plan-main">
+            <h3 data-i18n="p3n"></h3><p class="plan-who" data-i18n="p3w"></p><div class="exam-count"><span data-i18n="p3s"></span><div class="segmented" id="examCount" role="group"><button type="button" data-price="14 900" aria-pressed="true">50</button><button type="button" data-price="49 900" aria-pressed="false">200</button><button type="button" data-price="99 900" aria-pressed="false">500</button></div></div>
+            <p class="plan-price"><strong><span id="orgPrice">14 900</span> ₸</strong> <span data-i18n="perMonth"></span></p>
+            <ul><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p3a"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p3b"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p3c"></span></li></ul>
+          </article>
+          <article class="plan ">
+            <h3 data-i18n="p4n"></h3><p class="plan-who" data-i18n="p4w"></p>
+            <p class="plan-price"><strong data-i18n="p4price"></strong></p>
+            <ul><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p4a"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p4b"></span></li><li><span data-icon="tick" aria-hidden="true"></span><span data-i18n="p4c"></span></li></ul>
+          </article>
+      </div>
+    </section>
+
     <section class="faq-section section-wrap" id="faq">
       <div class="section-heading">
         <h2 data-i18n="faqTitle">Questions and limits.</h2>
@@ -469,7 +646,7 @@
     <span class="upload-icon" data-icon="code" aria-hidden="true"></span>
     <h2 id="payTitle" data-i18n="payTitle"></h2>
     <p data-i18n="payText"></p>
-    <button class="button button-primary hidden" id="payPlans" type="button" data-i18n="payPlans"></button>
+    <button class="button button-primary" id="payPlans" type="button" data-i18n="payPlans"></button>
     <button class="button button-soft" id="payGo" type="button" data-i18n="payGo"></button>
   </dialog>
 
