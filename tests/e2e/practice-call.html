@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- A practice call for the demonstration. Open this file in Chrome and share this tab in DeepCheck. -->
+<html lang="en"><meta charset="utf-8"><title>PRACTICE CALL</title>
+<style>body{margin:0;background:#000;overflow:hidden}img{height:100vh;display:block;margin:auto}
+p{position:fixed;left:16px;bottom:8px;color:#aaa;font:14px sans-serif}</style>
+<img src="../../frontend/assets/deepfake.png" alt="">
+<p>Practice call. A: AI picture, R: real photo, C: camera covered</p>
+<script>
+  const img = document.querySelector("img");
+  setInterval(() => { img.style.transform = `translate(${Math.sin(Date.now() / 400) * 8}px, ${Math.cos(Date.now() / 700) * 5}px)`; }, 40);
+  addEventListener("keydown", ({ code }) => {
+    img.style.opacity = code === "KeyC" ? 0 : 1;
+    if (code === "KeyA") img.src = "../../frontend/assets/deepfake.png";
+    if (code === "KeyR") img.src = "../../frontend/assets/photos/friend.jpg";
+  });
+</script></html>
