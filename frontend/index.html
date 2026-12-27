@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="DeepCheck checks photos and websites for AI-generated images and explains the answer. English, Russian and Kazakh.">
-  <title>DeepCheck: is this photo real or AI?</title>
+  <meta name="description" content="DeepCheck follows a video call, warns about scams and fakes while you talk and writes a summary. English, Russian and Kazakh.">
+  <title>DeepCheck: who are you really talking to?</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
             <button type="button" data-language="kz" role="menuitem">Қазақша</button>
           </div>
         </div>
-        <a class="nav-start" href="#check" data-i18n="navStart">Start</a>
+        <a class="nav-start" href="#check" data-open="call" data-i18n="navStart">Start</a>
       </nav>
     </div>
   </header>
@@ -57,17 +57,58 @@
           <h1><span data-i18n="heroTitleOne">Who are you</span> <span class="headline-accent" data-i18n="heroTitleTwo">really talking to?</span></h1>
           <p class="hero-description" data-i18n="heroDescription"></p>
           <div class="hero-buttons">
-            <a class="button button-primary" href="#check" data-i18n="navStart">Start</a>
+            <a class="button button-record" href="#check" data-open="call"><i aria-hidden="true"></i><span data-i18n="heroStart">Start recording</span></a>
           </div>
+          <a class="hero-more" href="#check" data-open="image"><span data-i18n="heroMore"></span><span data-icon="arrow" aria-hidden="true"></span></a>
         </div>
 
-        <div class="win ext-demo" aria-hidden="true">
-          <div class="win-bar"><i></i><i></i><i></i><img src="assets/logo-mark.webp" alt="" width="22" height="22"></div>
-          <div class="win-body">
-            <div class="ext-shot ext-ai"><img src="assets/call-face.jpg" alt=""><i class="ext-heat"></i><b class="ext-label is-ai"><span data-i18n="chipAI"></span> 100%</b></div>
-            <div class="ext-shot ext-real"><img src="assets/photos/teammate.jpg" alt="" loading="lazy"><b class="ext-label is-real" data-i18n="extReal"></b></div>
-            <div class="ext-shot ext-video"><img src="assets/photos/vlogger.jpg" alt="" loading="lazy"><span data-icon="videoBig" aria-hidden="true"></span><b class="ext-label is-real" data-i18n="extReal"></b></div>
+        <div class="phone-stage" id="phoneStage">
+          <div class="phone" id="phone" role="button" tabindex="0" data-scene="0">
+            <span class="visually-hidden" data-i18n="phoneLabel"></span>
+            <div class="phone-edge" aria-hidden="true"></div>
+            <div class="phone-screen" aria-hidden="true">
+              <div class="phone-island"></div>
+
+              <div class="scene scene-call">
+                <img src="assets/photos/call-director.jpg" alt="" width="560" height="1170">
+                <div class="call-top"><strong data-i18n="phDirector"></strong><span class="phone-clock">02:41</span></div>
+                <div class="face-frame"><i></i></div>
+                <div class="self-view"><img src="assets/photos/friend.jpg" alt="" loading="lazy"></div>
+                <p class="call-line" data-i18n="phLine"></p>
+                <div class="call-controls"><span data-icon="micBold" aria-hidden="true"></span><span data-icon="camBold" aria-hidden="true"></span><span class="is-end" data-icon="endCall"></span></div>
+                <div class="push push-red"><span data-icon="alert" aria-hidden="true"></span><div><small>DeepCheck · <span data-i18n="phNow"></span></small><strong data-i18n="phPushTitle"></strong><p data-i18n="phPushText"></p></div></div>
+              </div>
+
+              <div class="scene scene-exam">
+                <div class="call-top"><strong data-i18n="phExam"></strong><span>14:02</span></div>
+                <div class="exam-view exam-before"><img src="assets/photos/student.jpg" alt="" loading="lazy"><small>13:58</small></div>
+                <div class="exam-view exam-after"><img src="assets/photos/stranger.jpg" alt="" loading="lazy"><small>14:02</small></div>
+                <div class="call-controls"><span data-icon="micBold" aria-hidden="true"></span><span data-icon="camBold" aria-hidden="true"></span><span class="is-end" data-icon="endCall"></span></div>
+                <div class="push push-violet"><span data-icon="changed" aria-hidden="true"></span><div><small>DeepCheck · <span data-i18n="phNow"></span></small><strong data-i18n="phExamPush"></strong><p data-i18n="phExamPushText"></p></div></div>
+              </div>
+
+              <div class="scene scene-report">
+                <div class="mini-report">
+                  <strong data-i18n="phReport"></strong><span data-i18n="phReportMeta"></span>
+                  <div class="mini-verdict"><span data-icon="alert" aria-hidden="true"></span><b data-i18n="lv_high"></b></div>
+                  <ol>
+                    <li><time>0:12</time><span data-i18n="sig_authority"></span></li>
+                    <li><time>0:58</time><span data-i18n="sig_secrecy"></span></li>
+                    <li><time>1:24</time><span data-i18n="sig_code"></span></li>
+                  </ol>
+                  <p class="mini-do"><span data-icon="tick" aria-hidden="true"></span><span data-i18n="do_back"></span></p>
+                </div>
+              </div>
+            </div>
           </div>
+          <div class="floats" aria-hidden="true">
+          <div class="float float-1 is-red"><span data-icon="alert" aria-hidden="true"></span><div><strong data-i18n="f1"></strong><span data-i18n="f1d"></span></div></div>
+          <div class="float float-2 is-violet"><span data-icon="face" aria-hidden="true"></span><div><strong data-i18n="f2"></strong><span data-i18n="f2d"></span></div></div>
+          <div class="float float-3 is-amber"><span data-icon="urgency" aria-hidden="true"></span><div><strong data-i18n="f3"></strong><span data-i18n="f3d"></span></div></div>
+          <div class="float float-4 is-blue"><span data-icon="dark" aria-hidden="true"></span><div><strong data-i18n="f4"></strong><span data-i18n="f4d"></span></div></div>
+          <div class="float float-5 is-green"><span data-icon="check" aria-hidden="true"></span><div><strong data-i18n="f5"></strong><span data-i18n="f5d"></span></div></div>
+          </div>
+          <span class="example-tag" data-i18n="exampleTag"></span>
         </div>
       </div>
     </section>
@@ -83,8 +124,12 @@
         </div>
 
         <div class="mode-tabs" role="tablist" aria-label="Check type">
-          <button class="mode-tab is-active" id="tabImage" type="button" role="tab" data-mode="image"
-                  aria-selected="true" aria-controls="imagePanel">
+          <button class="mode-tab is-active" id="tabCall" type="button" role="tab" data-mode="call"
+                  aria-selected="true" aria-controls="callPanel">
+            <span class="tab-icon" data-icon="phone" aria-hidden="true"></span><span data-i18n="tabCall"></span>
+          </button>
+          <button class="mode-tab" id="tabImage" type="button" role="tab" data-mode="image"
+                  aria-selected="false" aria-controls="imagePanel" tabindex="-1">
             <span class="tab-icon" data-icon="image" aria-hidden="true"></span><span data-i18n="tabImage"></span>
           </button>
           <button class="mode-tab" id="tabVideo" type="button" role="tab" data-mode="video"
@@ -97,7 +142,7 @@
           </button>
         </div>
 
-        <div id="imagePanel" role="tabpanel" aria-labelledby="tabImage">
+        <div id="imagePanel" class="hidden" role="tabpanel" aria-labelledby="tabImage">
         <div class="drop-area" id="dropArea" tabindex="0"
              role="button" aria-describedby="uploadHint"
              aria-label="Choose an image">
@@ -199,6 +244,72 @@
           </div>
         </div>
 
+        <div id="callPanel" role="tabpanel" aria-labelledby="tabCall">
+          <div class="call-idle" id="callIdle">
+            <div class="segmented" role="group">
+              <button type="button" data-kind="call" aria-pressed="true"><span data-icon="phoneBig" aria-hidden="true"></span><span data-i18n="kindCall"></span></button>
+              <button type="button" data-kind="exam" aria-pressed="false"><span data-icon="academic" aria-hidden="true"></span><span data-i18n="kindExam"></span></button>
+              <button type="button" data-kind="interview" aria-pressed="false"><span data-icon="authority" aria-hidden="true"></span><span data-i18n="kindInterview"></span></button>
+            </div>
+            <h2 id="callTitle"></h2>
+            <p class="upload-description" id="callDescription"></p>
+            <p class="call-phone hidden" id="callPhone" data-i18n="callPhone"></p>
+
+            <div class="exam-fields hidden" id="examFields">
+              <label class="exam-photo">
+                <input class="visually-hidden" type="file" id="examPhotoInput" accept="image/*">
+                <span class="exam-photo-view" id="examPhotoView"><span data-icon="photoAdd" aria-hidden="true"></span></span>
+                <span><strong id="examPhotoLabel"></strong><small data-i18n="examPhotoNote"></small></span>
+              </label>
+              <label class="exam-name"><span id="examNameLabel"></span>
+                <input type="text" id="examName" maxlength="80" autocomplete="off"></label>
+            </div>
+
+            <button class="button button-record button-big" id="callStart" type="button"><i aria-hidden="true"></i><span data-i18n="callStart"></span></button>
+            <button class="button button-primary hidden" id="callToVideo" type="button" data-i18n="callToVideo"></button>
+            <button class="text-button" id="callSample" type="button" data-i18n="callExample"></button>
+
+            <div class="call-options" id="callOptions">
+              <label class="call-check">
+                <input type="checkbox" id="callSpeech" checked>
+                <span><strong data-i18n="callSpeech"></strong><small data-i18n="callSpeechNote"></small></span>
+              </label>
+              <label class="call-lang" id="callLangField">
+                <span data-i18n="callLang"></span>
+                <select id="callLang">
+                  <option value="ru">Русский</option>
+                  <option value="kz">Қазақша</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+            </div>
+            <p class="upload-hint" id="callTip" data-i18n="callTip"></p>
+            <p class="upload-hint" id="callConsent" data-i18n="callConsent"></p>
+          </div>
+
+          <div class="call-live hidden" id="callLiveBox">
+            <div class="call-bar">
+              <span class="rec"><i aria-hidden="true"></i><span data-i18n="recBadge"></span></span>
+              <span id="callClock" class="call-clock">0:00</span>
+              <button class="button button-soft" id="callFloat" type="button" data-i18n="callFloat"></button>
+              <button class="button button-danger" id="callStop" type="button" data-i18n="callStop"></button>
+            </div>
+            <div class="call-level is-calm" id="callLevel" role="status" aria-live="assertive"></div>
+            <p class="notify-off hidden" id="notifyOff" data-i18n="notifyOff"></p>
+            <div class="call-picture">
+              <div class="call-stage"><video id="callVideo" muted playsinline></video></div>
+              <div class="call-checks">
+                <div><span data-icon="videoBig" aria-hidden="true"></span><p><strong data-i18n="chkVideo"></strong><span id="callFrames"></span></p><span id="pictureChip" class="chip"></span></div>
+                <div id="callSpeechRow"><span data-icon="mic" aria-hidden="true"></span><p><strong data-i18n="chkSpeech"></strong><span id="callHeard"></span></p></div>
+              </div>
+            </div>
+            <div class="call-warnings">
+              <strong data-i18n="liveFeed"></strong>
+              <ol class="moments" id="callFeed"></ol>
+            </div>
+          </div>
+        </div>
+
         <div id="statusMessage" class="status-message"
              role="status" aria-live="polite"></div>
 
@@ -272,7 +383,26 @@
 
         <section class="site-report hidden" id="siteReport" data-report aria-live="polite"></section>
         <section class="site-report hidden" id="videoReport" data-report aria-live="polite"></section>
+        <section class="site-report hidden" id="callReport" data-report aria-live="polite"></section>
       </section>
+    </section>
+
+    <section class="pain-section section-wrap" id="calls">
+      <h2 class="big-title" data-i18n="painTitle"></h2>
+      <div class="pains">
+        <article class="pain">
+          <div><span class="pain-tag" data-i18n="pa1g"></span><h3 data-i18n="pa1t"></h3><p data-i18n="pa1d"></p></div>
+          <div class="pain-show pain-show-1" aria-hidden="true"><img src="assets/photos/wide-director.jpg" alt="" loading="lazy"><div class="note is-red"><span data-icon="money" aria-hidden="true"></span><div><strong data-i18n="sig_money"></strong><span data-i18n="phPushText"></span></div></div></div>
+        </article>
+        <article class="pain">
+          <div><span class="pain-tag" data-i18n="pa2g"></span><h3 data-i18n="pa2t"></h3><p data-i18n="pa2d"></p></div>
+          <div class="pain-show pain-show-2" aria-hidden="true"><div class="pain-pair"><span class="tile"><img src="assets/photos/student.jpg" alt="" loading="lazy"></span><span class="tile"><img src="assets/photos/stranger.jpg" alt="" loading="lazy"></span></div><div class="note is-violet"><span data-icon="changed" aria-hidden="true"></span><div><strong data-i18n="sig_changed"></strong><span data-i18n="phExamPushText"></span></div></div></div>
+        </article>
+        <article class="pain">
+          <div><span class="pain-tag" data-i18n="pa3g"></span><h3 data-i18n="pa3t"></h3><p data-i18n="pa3d"></p></div>
+          <div class="pain-show pain-show-3" aria-hidden="true"><img src="assets/photos/relative.jpg" alt="" loading="lazy"><div class="note is-amber"><span data-icon="secrecy" aria-hidden="true"></span><div><strong data-i18n="sig_secrecy"></strong><span data-i18n="pa3n"></span></div></div></div>
+        </article>
+      </div>
     </section>
 
     <section class="faq-section section-wrap" id="faq">
@@ -309,9 +439,30 @@
           <p data-i18n="faq6A">When the models disagree or none of them is sure, a clear answer would be a guess. Saying so is more honest than forcing a verdict.</p>
         </details>
 
+        <details class="faq-item">
+          <summary data-i18n="faq4Q">Can it check videos?</summary>
+          <p data-i18n="faq4A">Not yet. The current version checks single images only. Video is planned as a future step.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq7Q">Does call protection work on a phone?</summary>
+          <p data-i18n="faq7A"></p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq8Q"></summary>
+          <p data-i18n="faq8A"></p>
+        </details>
       </div>
     </section>
 
+    <section class="end-section section-wide">
+      <div class="end-box">
+        <img class="end-mascot" src="assets/mascot.webp" alt="" width="150" height="150">
+        <div><h2 data-i18n="endTitle"></h2><p data-i18n="endText"></p></div>
+        <a class="button button-record button-big" href="#check" data-open="call"><i aria-hidden="true"></i><span data-i18n="heroStart"></span></a>
+      </div>
+    </section>
   </main>
 
   <dialog class="pay-dialog" id="payDialog" aria-labelledby="payTitle">
