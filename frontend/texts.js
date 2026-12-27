@@ -86,7 +86,7 @@ window.DC_TEXTS = {
   heroTagText: ["Three models vote", "Голосуют три модели", "Үш модель дауыс береді"],
   heroTitleOne: ["Is this photo", "Это фото настоящее", "Бұл сурет шынайы"],
   heroTitleTwo: ["real or AI?", "или от ИИ?", "әлде AI ме?"],
-  heroDescription: ["Upload a photo or paste a website link. DeepCheck shows the answer and explains it.", "Загрузите фото или вставьте ссылку на сайт. DeepCheck покажет ответ и объяснит его.", "Сурет жүктеңіз немесе сайт сілтемесін қойыңыз. DeepCheck жауабын көрсетіп, түсіндіреді."],
+  heroDescription: ["Upload a photo, a video or paste a website link. DeepCheck shows the answer and explains it.", "Загрузите фото, видео или вставьте ссылку на сайт. DeepCheck покажет ответ и объяснит его.", "Сурет, бейне жүктеңіз немесе сайт сілтемесін қойыңыз. DeepCheck жауабын көрсетіп, түсіндіреді."],
   heroStart: ["Start recording", "Начать запись", "Жазуды бастау"],
   heroUni: ["For organisations", "Для организаций", "Ұйымдарға"],
   heroMore: ["Check a photo, video or website", "Проверить фото, видео или сайт", "Сурет, видео не сайтты тексеру"],
