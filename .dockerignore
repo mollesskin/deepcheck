@@ -1,0 +1,9 @@
+venv
+.venv
+.git
+**/__pycache__
+ml
+docs
+screenshots
+diagrams
+tests
