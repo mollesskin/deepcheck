@@ -7,7 +7,7 @@ import traceback
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, UnidentifiedImageError
-from detectors import analyze, load_all
+from detectors import analyze, analyze_many, load_all
 from explain import build_explanation
 from pydantic import BaseModel
 from site_scanner import ScanError, scan_site
@@ -16,6 +16,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import Request
 from fastapi.staticfiles import StaticFiles
+import statistics
 import time
 
 
@@ -43,12 +44,12 @@ AI_THRESHOLD = 0.65
 REAL_THRESHOLD = 0.35
 
 
-CHECK_LIMIT = 40    # image checks allowed per client in one minute
+CHECK_LIMIT = 40    # image and frame checks allowed per client in one minute
 _check_log = defaultdict(deque)
 
 
 def limit_checks(request: Request):
-    """Protects the server from too many checks at once."""
+    """A live call sends 15 frames a minute, so this leaves room for normal use."""
     now = time.monotonic()
     if len(_check_log) > 5000:
         _check_log.clear()
@@ -246,6 +247,11 @@ def scan_url(body: ScanRequest, request: Request):
 
 
 # --------------------------------------------------------------------- heat map
+# ---------------------------------------------------------- video and call frames
+
+MAX_FRAMES = 12
+MAX_FRAME_SIZE = 4 * 1024 * 1024
+
 
 def verdict_of(probability):
     if probability >= AI_THRESHOLD:
@@ -253,6 +259,62 @@ def verdict_of(probability):
     if probability <= REAL_THRESHOLD:
         return "real"
     return "uncertain"
+
+
+@app.post("/predict-frames")
+def predict_frames(request: Request, frames: list[UploadFile] = File(...)):
+    """Check frames of one video or call. The browser cuts the frames, so the video
+    itself never leaves the user's device. Sync on purpose: runs in a worker thread."""
+    limit_checks(request)
+    started = perf_counter()
+
+    if len(frames) > MAX_FRAMES:
+        raise HTTPException(status_code=413, detail={"code": "too_many_frames"})
+
+    images = []
+
+    for frame in frames:
+        data = frame.file.read(MAX_FRAME_SIZE + 1)
+        if len(data) > MAX_FRAME_SIZE:
+            raise HTTPException(status_code=413, detail={"code": "frame_too_large"})
+        try:
+            with Image.open(BytesIO(data)) as source:
+                if source.format not in ALLOWED_FORMATS:
+                    raise ValueError("format")
+                if source.width * source.height > 12_000_000:
+                    raise ValueError("size")
+                images.append(source.convert("RGB"))
+        except (UnidentifiedImageError, OSError, ValueError):
+            raise HTTPException(status_code=400, detail={"code": "bad_frame"})
+
+    try:
+        checked = analyze_many(images)
+    except Exception:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail={"code": "model_failed"})
+
+    results = [{
+        "ai_probability": round(probability, 4),
+        "prediction": verdict_of(probability),
+        "models": per_model,
+    } for probability, per_model in checked]
+
+    score = statistics.median(r["ai_probability"] for r in results)
+    flagged = sum(r["prediction"] == "ai" for r in results)
+    prediction = verdict_of(score)
+
+    # A few suspicious frames in an otherwise clean video still deserve a second look.
+    if prediction == "real" and flagged * 4 >= len(results) and len(results) >= 4:
+        prediction = "uncertain"
+
+    return {
+        "prediction": prediction,
+        "ai_probability": round(score, 4),
+        "flagged": flagged,
+        "total": len(results),
+        "frames": results,
+        "processing_time_ms": round((perf_counter() - started) * 1000, 2),
+    }
 
 
 @app.post("/heatmap")
