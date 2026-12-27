@@ -12,10 +12,12 @@ from explain import build_explanation
 from pydantic import BaseModel
 from site_scanner import ScanError, scan_site
 from heatmap import build_heatmap
+from talk_analyzer import MAX_CHARS, analyze_talk
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import Request
 from fastapi.staticfiles import StaticFiles
+from pydantic import Field
 import statistics
 import time
 
@@ -246,7 +248,6 @@ def scan_url(body: ScanRequest, request: Request):
     return result
 
 
-# --------------------------------------------------------------------- heat map
 # ---------------------------------------------------------- video and call frames
 
 MAX_FRAMES = 12
@@ -347,6 +348,18 @@ def heatmap(request: Request, image: UploadFile = File(...)):
         **result,
         "processing_time_ms": round((perf_counter() - started) * 1000, 2),
     }
+
+
+# ------------------------------------------------------------------- conversations
+
+class TalkRequest(BaseModel):
+    text: str = Field(max_length=MAX_CHARS)
+
+
+@app.post("/analyze-talk")
+def analyze_talk_endpoint(body: TalkRequest):
+    """Find pressure and fraud signs in a call transcript. Nothing is stored."""
+    return analyze_talk(body.text)
 
 
 # The website itself. Mounted last, so the API routes above win.
