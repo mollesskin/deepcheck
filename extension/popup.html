@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DeepCheck</title><link rel="stylesheet" href="page.css"></head>
+<body class="popup">
+  <header><img src="icons/logo.svg" alt="DeepCheck"><select id="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="kz">KZ</option></select></header>
+  <section id="idle">
+    <div class="kinds" role="group"><button type="button" data-kind="call"></button><button type="button" data-kind="exam"></button><button type="button" data-kind="interview"></button></div>
+    <button class="wide record" id="start" type="button"><span><i></i><b data-t="callStart"></b></span><small data-key="record-call"></small></button>
+    <label class="check" id="speechBox"><input type="checkbox" id="speech"><span data-t="popSpeech"></span></label>
+  </section>
+  <section id="live" class="hidden">
+    <div class="now" id="now"><div><i></i><span id="clock">0:00</span></div><strong id="nowTitle"></strong><p id="nowText"></p></div>
+    <button class="wide record" id="stop" type="button"><span data-t="callStop"></span><small data-key="record-call"></small></button>
+  </section>
+  <button class="wide" id="check" type="button"><span data-t="extCheck"></span><small data-key="check-page"></small></button>
+  <p class="message hidden" id="message" role="status"></p>
+  <footer>
+    <button id="last" type="button" class="hidden" data-t="popLast"></button>
+    <details><summary data-t="popServer"></summary><form id="serverForm"><input id="server" type="url" required aria-label="URL"><button data-t="popSave"></button></form></details>
+  </footer>
+  <script src="texts.js"></script><script src="common.js"></script><script src="popup.js"></script>
+</body>
+</html>

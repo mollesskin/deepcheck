@@ -16,10 +16,13 @@ from talk_analyzer import MAX_CHARS, analyze_talk
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import Request
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
+import re
 import statistics
 import time
+import zipfile
 
 
 app = FastAPI(
@@ -348,6 +351,36 @@ def heatmap(request: Request, image: UploadFile = File(...)):
         **result,
         "processing_time_ms": round((perf_counter() - started) * 1000, 2),
     }
+
+
+# --------------------------------------------------------------- browser extension
+
+EXTENSION = Path(__file__).resolve().parent.parent / "extension"
+
+
+@app.get("/extension.zip")
+def extension_zip(request: Request):
+    """The Chrome extension as one archive. It is set up to talk to the site it was taken from."""
+    if not EXTENSION.is_dir():
+        raise HTTPException(status_code=404, detail="Not found")
+    host = request.url.netloc
+    local = request.url.hostname in {"127.0.0.1", "localhost"}
+    scheme = "http" if local else "https"
+    if not re.fullmatch(r"[A-Za-z0-9.-]+(:\d+)?", host):
+        raise HTTPException(status_code=400, detail="Bad host")
+
+    buffer = BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(EXTENSION.rglob("*")):
+            if path.is_file() and not path.name.startswith("."):
+                data = path.read_bytes()
+                if path.name == "common.js":
+                    data = data.replace(b"http://127.0.0.1:8000", f"{scheme}://{host}".encode())
+                if path.name == "manifest.json" and not local:
+                    data = data.replace(b'"http://127.0.0.1/*"', f'"https://{request.url.hostname}/*", "http://127.0.0.1/*"'.encode())
+                archive.writestr(str(Path("DeepCheck-extension") / path.relative_to(EXTENSION)), data)
+    return Response(buffer.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": 'attachment; filename="DeepCheck-extension.zip"'})
 
 
 # ------------------------------------------------------------------- conversations
