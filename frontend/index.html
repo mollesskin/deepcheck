@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Check whether an image may be AI-generated with DeepCheck.">
-  <title>DeepCheck - AI Image Detection</title>
+  <meta name="description" content="DeepCheck checks photos and websites for AI-generated images and explains the answer. English, Russian and Kazakh.">
+  <title>DeepCheck: is this photo real or AI?</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="texts.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="heat.js" defer></script>
   <script src="script.js" defer></script>
-  <link rel="stylesheet" href="cipher-reach-background.css">
 </head>
 <body>
   <canvas id="cipherReachBackground" aria-hidden="true"></canvas>
@@ -21,24 +25,16 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="DeepCheck home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <circle cx="13.5" cy="13.5" r="7.25" stroke="currentColor" stroke-width="3"/>
-            <path d="m19 19 6.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <path d="m10.5 13.5 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">DeepCheck</span>
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="214" height="46">
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#how" data-i18n="navHow">How it works</a>
-        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
 
         <div class="language-switcher">
           <button class="language-button" id="languageButton" type="button"
                   aria-haspopup="true" aria-expanded="false">
-            EN <span class="chevron" aria-hidden="true">⌄</span>
+            EN <span class="chevron" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg></span>
           </button>
 
           <div class="language-menu hidden" id="languageMenu" role="menu">
@@ -47,38 +43,56 @@
             <button type="button" data-language="kz" role="menuitem">Қазақша</button>
           </div>
         </div>
+        <a class="nav-start" href="#check" data-i18n="navStart">Start</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="top">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span data-i18n="eyebrow">AI image verification</span>
+    <section class="hero" id="top">
+      <div class="hero-grid section-wide">
+        <div class="hero-copy">
+          <p class="hero-tag"><b data-i18n="heroTag">Calls</b><span data-i18n="heroTagText">Checked while you talk</span></p>
+          <h1><span data-i18n="heroTitleOne">Who are you</span> <span class="headline-accent" data-i18n="heroTitleTwo">really talking to?</span></h1>
+          <p class="hero-description" data-i18n="heroDescription"></p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#check" data-i18n="navStart">Start</a>
+          </div>
         </div>
 
-        <h1>
-          <span data-i18n="heroTitleOne">Look closer.</span><br>
-          <span class="headline-accent" data-i18n="heroTitleTwo">Know what you see.</span>
-        </h1>
-
-        <p class="hero-description" data-i18n="heroDescription">
-          Upload a photo to check whether it may be AI-generated.
-          Clear, simple, and designed for everyone.
-        </p>
+        <div class="win ext-demo" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><img src="assets/logo-mark.webp" alt="" width="22" height="22"></div>
+          <div class="win-body">
+            <div class="ext-shot ext-ai"><img src="assets/call-face.jpg" alt=""><i class="ext-heat"></i><b class="ext-label is-ai"><span data-i18n="chipAI"></span> 100%</b></div>
+            <div class="ext-shot ext-real"><img src="assets/photos/teammate.jpg" alt="" loading="lazy"><b class="ext-label is-real" data-i18n="extReal"></b></div>
+            <div class="ext-shot ext-video"><img src="assets/photos/vlogger.jpg" alt="" loading="lazy"><span data-icon="videoBig" aria-hidden="true"></span><b class="ext-label is-real" data-i18n="extReal"></b></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <section class="upload-card" aria-labelledby="uploadTitle">
+    <section class="check-section section-wrap">
+      <section class="upload-card" id="check" aria-labelledby="cardLabel">
         <div class="card-topline">
           <div class="card-label">
-            <span class="label-icon" aria-hidden="true">✳</span>
-            <span data-i18n="cardLabel">IMAGE CHECK</span>
+            <span class="label-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><path stroke-linejoin="round" d="M9.5 12.4L10.9286 14L14.5 10"/></g></svg></span>
+            <span id="cardLabel" data-i18n="cardLabel">WHAT ARE WE CHECKING?</span>
           </div>
-          <span class="card-step" data-i18n="stepLabel">STEP 1 OF 2</span>
+          <span class="trial-note" id="trialNote"></span>
         </div>
 
+        <div class="mode-tabs" role="tablist" aria-label="Check type">
+          <button class="mode-tab is-active" id="tabImage" type="button" role="tab" data-mode="image"
+                  aria-selected="true" aria-controls="imagePanel">
+            <span class="tab-icon" data-icon="image" aria-hidden="true"></span><span data-i18n="tabImage"></span>
+          </button>
+          <button class="mode-tab" id="tabSite" type="button" role="tab" data-mode="site"
+                  aria-selected="false" aria-controls="sitePanel" tabindex="-1">
+            <span class="tab-icon" data-icon="globe" aria-hidden="true"></span><span data-i18n="tabSite"></span>
+          </button>
+        </div>
+
+        <div id="imagePanel" role="tabpanel" aria-labelledby="tabImage">
         <div class="drop-area" id="dropArea" tabindex="0"
              role="button" aria-describedby="uploadHint"
              aria-label="Choose an image">
@@ -88,18 +102,7 @@
 
           <div class="upload-state" id="uploadState">
             <div class="upload-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect x="6.5" y="8.5" width="35" height="31" rx="8"
-                      stroke="currentColor" stroke-width="2"/>
-                <circle cx="18" cy="19" r="3.2"
-                        stroke="currentColor" stroke-width="2"/>
-                <path d="m10 34 10-9 6 5 6-7 6 7"
-                      stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M24 4v10m-4-4 4-4 4 4"
-                      stroke="#315df5" stroke-width="2.3"
-                      stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.50001 18L6.50001 17.9105C6.49991 17.0449 6.49981 16.2512 6.58661 15.6056C6.6822 14.8946 6.90709 14.1432 7.52514 13.5251C8.14319 12.9071 8.89464 12.6822 9.6056 12.5866C10.2512 12.4998 11.0449 12.4999 11.9105 12.5H12.0895C12.9551 12.4999 13.7488 12.4998 14.3944 12.5866C15.1054 12.6822 15.8568 12.9071 16.4749 13.5251C17.0929 14.1432 17.3178 14.8946 17.4134 15.6056C17.4989 16.2417 17.5001 17.0215 17.5 17.8722C20.0726 17.3221 22 15.0599 22 12.3529C22 9.88113 20.393 7.78024 18.1551 7.01498C17.8371 4.19371 15.4159 2 12.4762 2C9.32028 2 6.7619 4.52827 6.7619 7.64706C6.7619 8.33687 6.88706 8.9978 7.11616 9.60887C6.8475 9.55673 6.56983 9.52941 6.28571 9.52941C3.91878 9.52941 2 11.4256 2 13.7647C2 16.1038 3.91878 18 6.28571 18L6.50001 18Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M12 14C10.1144 14 9.17157 14 8.58579 14.5858C8 15.1716 8 16.1144 8 18C8 19.8856 8 20.8284 8.58579 21.4142C9.17157 22 10.1144 22 12 22C13.8856 22 14.8284 22 15.4142 21.4142C16 20.8284 16 19.8856 16 18C16 16.1144 16 15.1716 15.4142 14.5858C14.8284 14 13.8856 14 12 14ZM13.8047 17.0842L12.4714 15.7508C12.2111 15.4905 11.7889 15.4905 11.5286 15.7508L10.1953 17.0842C9.93491 17.3445 9.93491 17.7666 10.1953 18.027C10.4556 18.2873 10.8777 18.2873 11.1381 18.027L11.3333 17.8317V19.7778C11.3333 20.146 11.6318 20.4444 12 20.4444C12.3682 20.4444 12.6667 20.146 12.6667 19.7778V17.8317L12.8619 18.027C13.1223 18.2873 13.5444 18.2873 13.8047 18.027C14.0651 17.7666 14.0651 17.3445 13.8047 17.0842Z" clip-rule="evenodd"/></svg>
             </div>
 
             <h2 id="uploadTitle" data-i18n="uploadTitle">Upload your image</h2>
@@ -131,7 +134,7 @@
 
             <button class="icon-button" id="removeImageButton"
                     type="button" aria-label="Remove selected image"
-                    title="Remove image">×</button>
+                    title="Remove image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5"/></g></svg></button>
           </div>
         </div>
 
@@ -139,31 +142,47 @@
           <button class="button button-primary button-analyze"
                   id="analyzeButton" type="button" disabled>
             <span data-i18n="analyzeButton">Analyze image</span>
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
-              <path d="M4 10h11m-4-4 4 4-4 4"
-                    stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
           </button>
 
           <p class="privacy-note">
-            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
-              <rect x="4" y="8" width="12" height="9" rx="2"
-                    stroke="currentColor" stroke-width="1.5"/>
-              <path d="M7 8V6a3 3 0 0 1 6 0v2"
-                    stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round"/>
-            </svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M8 22H16C18.8284 22 20.2426 22 21.1213 21.1213C22 20.2426 22 18.8284 22 16C22 13.1716 22 11.7574 21.1213 10.8787C20.2426 10 18.8284 10 16 10H8C5.17157 10 3.75736 10 2.87868 10.8787C2 11.7574 2 13.1716 2 16C2 18.8284 2 20.2426 2.87868 21.1213C3.75736 22 5.17157 22 8 22Z"/><path d="M12 14V18"/><path d="M6 10V8C6 4.68629 8.68629 2 12 2C15.3137 2 18 4.68629 18 8V10"/></g></svg>
             <span data-i18n="privacyNote">
               Only upload images you have permission to use.
             </span>
           </p>
         </div>
 
+        </div>
+
+        <div id="sitePanel" class="site-panel hidden" role="tabpanel" aria-labelledby="tabSite">
+          <form id="siteForm" class="site-form" novalidate>
+            <div class="upload-icon site-icon" aria-hidden="true"><svg class="icon icon-xl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2.02734 11.25C2.41087 6.07745 6.72909 2 11.9996 2C11.1688 2 10.429 2.36421 9.82044 2.92113C9.21492 3.47525 8.70322 4.24878 8.28934 5.16315C7.87303 6.08292 7.54964 7.15868 7.33077 8.32611C7.15531 9.26194 7.04854 10.2485 7.01295 11.25H2.02734ZM2.02734 12.75H7.01295C7.04854 13.7515 7.15531 14.7381 7.33077 15.6739C7.54964 16.8413 7.87303 17.9171 8.28934 18.8368C8.70322 19.7512 9.21492 20.5247 9.82044 21.0789C10.429 21.6358 11.1688 22 11.9996 22C6.72909 22 2.41087 17.9226 2.02734 12.75Z" clip-rule="evenodd"/><path fill="currentColor" d="M11.9996 2C12.8305 2 13.5703 2.36421 14.1788 2.92113C14.7844 3.47525 15.2961 4.24878 15.7099 5.16315C16.1263 6.08292 16.4496 7.15868 16.6685 8.32612C16.844 9.26194 16.9507 10.2485 16.9863 11.25H21.9719C21.5884 6.07745 17.2702 2 11.9996 2Z"/><path fill="currentColor" d="M16.6685 15.6739C16.4496 16.8413 16.1263 17.9171 15.7099 18.8368C15.2961 19.7512 14.7844 20.5247 14.1788 21.0789C13.5703 21.6358 12.8305 22 11.9996 22C17.2702 22 21.5884 17.9226 21.9719 12.75H16.9863C16.9507 13.7515 16.844 14.7381 16.6685 15.6739Z"/><g fill="currentColor" opacity=".5"><path d="M12.0007 3.39551C11.7257 3.39551 11.3704 3.51252 10.9573 3.89058C10.5411 4.27142 10.1245 4.86831 9.75639 5.68153C9.39074 6.48936 9.09383 7.46456 8.88951 8.55435C8.7286 9.41258 8.62878 10.3223 8.59375 11.2502H15.4076C15.3726 10.3223 15.2727 9.41258 15.1118 8.55435C14.9075 7.46457 14.6106 6.48937 14.245 5.68153C13.8769 4.86831 13.4602 4.27142 13.0441 3.89058C12.631 3.51252 12.2757 3.39551 12.0007 3.39551Z"/><path d="M8.88951 15.446C9.09383 16.5358 9.39074 17.511 9.75639 18.3188C10.1245 19.132 10.5411 19.7289 10.9573 20.1097C11.3704 20.4878 11.7257 20.6048 12.0007 20.6048C12.2757 20.6048 12.631 20.4878 13.0441 20.1097C13.4602 19.7289 13.8769 19.132 14.245 18.3188C14.6106 17.511 14.9075 16.5358 15.1118 15.446C15.2727 14.5877 15.3726 13.678 15.4076 12.7502H8.59375C8.62878 13.678 8.7286 14.5877 8.88951 15.446Z"/></g></svg></div>
+            <h2 data-i18n="siteTitle">Check a website</h2>
+            <p class="upload-description" data-i18n="siteDescription">Paste the address of a page. We check its images.</p>
+
+            <label class="visually-hidden" for="siteInput" data-i18n="siteLabel">Page address</label>
+            <div class="url-field">
+              <svg class="icon url-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M14.1625 18.4876L13.4417 19.2085C11.053 21.5972 7.18019 21.5972 4.79151 19.2085C2.40283 16.8198 2.40283 12.947 4.79151 10.5583L5.51236 9.83746"/><path d="M9.83789 14.1625L14.163 9.8374"/><path d="M9.83789 5.51236L10.5587 4.79151C12.9474 2.40283 16.8202 2.40283 19.2089 4.79151C21.5976 7.18019 21.5976 11.053 19.2089 13.4417L18.4881 14.1625"/></g></svg>
+              <input id="siteInput" type="url" inputmode="url" autocomplete="off"
+                     spellcheck="false" maxlength="2048" placeholder="https://example.com/article">
+              <button class="button button-primary" id="siteButton" type="submit">
+                <span data-i18n="siteButton">Check website</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12H20M14 18L20 12L14 6"/></svg>
+              </button>
+            </div>
+
+            <ul class="site-facts">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="16" cy="8" r="2"/><path d="M2 12.5001L3.75159 10.9675C4.66286 10.1702 6.03628 10.2159 6.89249 11.0721L11.1822 15.3618C11.8694 16.0491 12.9512 16.1428 13.7464 15.5839L14.0446 15.3744C15.1888 14.5702 16.7369 14.6634 17.7765 15.599L21 18.5001"/></g></svg><span data-i18n="siteFactImages">Up to 8 images</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M8 22H16C18.8284 22 20.2426 22 21.1213 21.1213C22 20.2426 22 18.8284 22 16C22 13.1716 22 11.7574 21.1213 10.8787C20.2426 10 18.8284 10 16 10H8C5.17157 10 3.75736 10 2.87868 10.8787C2 11.7574 2 13.1716 2 16C2 18.8284 2 20.2426 2.87868 21.1213C3.75736 22 5.17157 22 8 22Z"/><path d="M12 14V18"/><path d="M6 10V8C6 4.68629 8.68629 2 12 2C15.3137 2 18 4.68629 18 8V10"/></g></svg><span data-i18n="siteFactPrivacy">Nothing is stored</span></li>
+            </ul>
+          </form>
+        </div>
+
         <div id="statusMessage" class="status-message"
              role="status" aria-live="polite"></div>
 
-        <section class="result-card hidden" id="resultCard"
+        <section class="result-card hidden" id="resultCard" data-report
                  aria-live="polite" aria-labelledby="resultTitle">
           <div class="result-topline">
             <span class="result-badge" id="resultBadge">RESULT</span>
@@ -174,7 +193,7 @@
           </div>
 
           <div class="result-main">
-            <div class="result-symbol" id="resultSymbol" aria-hidden="true">✓</div>
+            <div class="result-symbol" id="resultSymbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" opacity=".5"/><path fill="currentColor" d="M16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303L11.0303 15.0303C10.7374 15.3232 10.2626 15.3232 9.96967 15.0303L7.96967 13.0303C7.67678 12.7374 7.67678 12.2626 7.96967 11.9697C8.26256 11.6768 8.73744 11.6768 9.03033 11.9697L10.5 13.4393L12.7348 11.2045L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967Z"/></svg></div>
             <div class="result-copy">
               <h3 id="resultTitle">Analysis complete</h3>
               <p id="resultDescription"></p>
@@ -182,113 +201,114 @@
           </div>
 
           <div class="confidence-row">
-            <span data-i18n="confidenceLabel">Model confidence</span>
+            <span data-i18n="scaleLabel">Chance this image is AI-generated</span>
             <strong id="confidenceValue">—</strong>
           </div>
 
-          <div class="confidence-track">
-            <span id="confidenceBar"></span>
+          <div class="spectrum" aria-hidden="true">
+            <span class="spectrum-marker" id="spectrumMarker"></span>
           </div>
+          <div class="spectrum-labels" aria-hidden="true">
+            <span data-i18n="scaleReal">Real</span>
+            <span data-i18n="scaleUnclear">Unclear</span>
+            <span data-i18n="scaleAI">AI</span>
+          </div>
+
+          <dl class="result-details">
+            <div>
+              <dt data-i18n="detailsTime">Check time</dt>
+              <dd id="detailTime">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="detailsFormat">Format</dt>
+              <dd id="detailFormat">—</dd>
+            </div>
+          </dl>
+
+          <div class="why-box hidden" id="whyBox">
+            <span class="model-votes-title" data-i18n="whyTitle">Why this result</span>
+            <p class="why-main" id="whyMain"></p>
+            <ul class="why-factors" id="whyFactors"></ul>
+            <p class="why-next" id="whyNext"></p>
+            <p class="why-note" data-i18n="whyNote">The models cannot point to a specific detail in the image. Each one gives a probability based on patterns it learned from millions of examples.</p>
+          </div>
+
+          <div class="model-votes hidden" id="modelVotesBox">
+            <span class="model-votes-title" data-i18n="votesTitle">How each model voted</span>
+            <ul id="modelVotes"></ul>
+          </div>
+
+          <div class="heat-box">
+            <button class="button button-soft" id="heatButton" type="button"></button>
+            <figure class="heat-view hidden" id="heatView"><div><img id="heatImage" alt=""><canvas id="heatCanvas" aria-hidden="true"></canvas></div><figcaption id="heatNote"></figcaption></figure>
+          </div>
+
+          <p class="result-model" id="detailModel"></p>
 
           <p class="result-disclaimer" data-i18n="resultDisclaimer">
             AI detection can be wrong. Treat this result as an estimate, not proof.
           </p>
         </section>
+
+        <section class="site-report hidden" id="siteReport" data-report aria-live="polite"></section>
       </section>
-
-      <p class="hero-footnote">
-        <span class="footnote-mark">✦</span>
-        <span data-i18n="heroFootnote">
-          A simpler way to question what you see online.
-        </span>
-      </p>
     </section>
 
-    <section class="how-section section-wrap" id="how">
+    <section class="faq-section section-wrap" id="faq">
       <div class="section-heading">
-        <span class="section-kicker" data-i18n="howKicker">HOW IT WORKS</span>
-        <h2 data-i18n="howTitle">Three simple steps.</h2>
-        <p data-i18n="howDescription">
-          No complicated settings. Just choose an image and review the result.
+        <h2 data-i18n="faqTitle">Questions and limits.</h2>
+        <p data-i18n="faqDescription">
+          What the check can do, and where it can be wrong.
         </p>
       </div>
 
-      <div class="steps-grid">
-        <article class="step-item">
-          <span class="step-number">01</span>
-          <div class="step-icon step-icon-blue" aria-hidden="true">↥</div>
-          <h3 data-i18n="stepOneTitle">Upload a photo</h3>
-          <p data-i18n="stepOneDescription">
-            Select a JPG or PNG image from your device.
-          </p>
-        </article>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="faq1Q">Can the result be wrong?</summary>
+          <p data-i18n="faq1A">Yes. The model gives a probability, not a proof. New image generators, heavy compression, screenshots and edited photos can all lead to a wrong answer in either direction.</p>
+        </details>
 
-        <article class="step-item">
-          <span class="step-number">02</span>
-          <div class="step-icon step-icon-violet" aria-hidden="true">⌘</div>
-          <h3 data-i18n="stepTwoTitle">Run the check</h3>
-          <p data-i18n="stepTwoDescription">
-            The connected detection model analyzes the image.
-          </p>
-        </article>
+        <details class="faq-item">
+          <summary data-i18n="faq2Q">Is my image saved?</summary>
+          <p data-i18n="faq2A">In this prototype the server reads the image in memory to run the check and does not save it. Still, upload only images you have permission to use.</p>
+        </details>
 
-        <article class="step-item">
-          <span class="step-number">03</span>
-          <div class="step-icon step-icon-green" aria-hidden="true">✓</div>
-          <h3 data-i18n="stepThreeTitle">Review the result</h3>
-          <p data-i18n="stepThreeDescription">
-            See the model's prediction and confidence, when provided by the API.
-          </p>
-        </article>
+        <details class="faq-item">
+          <summary data-i18n="faq3Q">Which images work best?</summary>
+          <p data-i18n="faq3A">JPG or PNG up to 10 MB. The model looks at the central 384 x 384 area of the image, so very small pictures, icons and tiny thumbnails give unreliable results.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq5Q">How does the website check work?</summary>
+          <p data-i18n="faq5A">You paste a page address. The server opens the page, takes up to 8 of its images and the main text, and checks them. Images are checked by three models and the majority decides. Text is checked by one model and only if it is in English and long enough.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary data-i18n="faq6Q">Why does it sometimes say "Hard to say"?</summary>
+          <p data-i18n="faq6A">When the models disagree or none of them is sure, a clear answer would be a guess. Saying so is more honest than forcing a verdict.</p>
+        </details>
+
       </div>
     </section>
 
-    <section class="about-section section-wrap" id="about">
-      <div class="about-copy">
-        <span class="section-kicker" data-i18n="aboutKicker">WHY DEEPCHECK</span>
-
-        <h2 data-i18n="aboutTitle">
-          Images can be convincing. Checking should be simple.
-        </h2>
-
-        <p data-i18n="aboutDescription">
-          DeepCheck is designed to make AI-image verification easier to understand,
-          with clear language and a focused experience.
-        </p>
-
-        <p class="small-note" data-i18n="aboutDisclaimer">
-          The model may make mistakes, especially with edited, compressed,
-          or unfamiliar images. Always consider the source and context too.
-        </p>
-      </div>
-
-      <figure class="illustration-card">
-        <img src="assets/deepfake.png"
-             alt="Illustration of a face split between a natural portrait and a digital AI representation"
-             loading="lazy">
-
-        <figcaption>
-          <span class="sample-tag">
-            <span></span>
-            <span data-i18n="sampleTag">ILLUSTRATIVE EXAMPLE</span>
-          </span>
-          <span data-i18n="sampleCaption">
-            Artwork only - not an actual detection result.
-          </span>
-        </figcaption>
-      </figure>
-    </section>
   </main>
+
+  <dialog class="pay-dialog" id="payDialog" aria-labelledby="payTitle">
+    <span class="upload-icon" data-icon="code" aria-hidden="true"></span>
+    <h2 id="payTitle" data-i18n="payTitle"></h2>
+    <p data-i18n="payText"></p>
+    <button class="button button-primary hidden" id="payPlans" type="button" data-i18n="payPlans"></button>
+    <button class="button button-soft" id="payGo" type="button" data-i18n="payGo"></button>
+  </dialog>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-brand" href="#top">DeepCheck</a>
+      <a class="footer-brand" href="#top" aria-label="DeepCheck"><img src="assets/logo.svg" alt="" width="168" height="36"></a>
       <p data-i18n="footerText">
         Built to help people approach online images with care.
       </p>
-      <span>© <span id="currentYear"></span> DeepCheck</span>
+      <span>© <span id="currentYear"></span> DeepCheck · Icons: <a class="icon-credit" href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener">Solar by 480 Design</a>, CC BY 4.0 · Photos: <a class="icon-credit" href="https://unsplash.com/@silverkblack" target="_blank" rel="noopener">Vitaly Gariev</a>, Detail .co, Unsplash</span>
     </div>
   </footer>
-  <script src="cipher-reach-background.js" defer></script>
 </body>
 </html>
