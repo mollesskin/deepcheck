@@ -32,18 +32,20 @@ The current project is an experimental prototype. The machine-learning component
 
 ## Main Features
 
-- Image upload through a web interface
-- JPG and PNG image support
-- Client-side image validation
-- Backend image validation
-- FastAPI REST API
-- Machine-learning image classification
-- REAL / AI prediction
-- Confidence score display
-- Error handling for invalid uploads
-- Multilingual interface
-- Responsive web interface
-- Separation between frontend, backend and ML components
+| Check | What it does | Limits |
+|---|---|---|
+| Video call | Records the shared call tab, warns during the talk (browser notification, small window, sound), then writes a summary with times, quotes and advice | Computer only (Chrome, Edge). The picture check can miss a swapped face. Speech is recognised by the browser: Chrome sends the sound to Google |
+| Exam, interview | Same recording for an online exam or a job interview: marks a frozen picture, a covered camera, an abrupt change and AI-looking frames, keeps snapshots next to the person's photo | Does not recognise people by face, a teacher or recruiter compares the snapshots |
+| Photo | Three detectors vote, the majority decides, every vote is shown. A heat map shows which areas influenced the answer | JPG or PNG up to 10 MB |
+| Video | 10 frames of a clip are cut in the browser and checked | Finds generated footage, can miss a swapped face |
+| Website | Up to 8 pictures of a page by its link | Pictures only |
+| Chrome extension | `Alt+Shift+D` labels photos and videos on the open page and builds a report with heat maps. `Alt+Shift+R` records the call in the tab with warnings on top and a summary | Checks what is visible on the screen, needs a running DeepCheck server. Install: open `chrome://extensions`, turn on Developer mode, load the `extension` folder |
+
+The first 3 checks are free, then a plan is offered. This is a preview of the pricing: the counter lives
+in the browser, payments are not connected, and "test mode" removes the limit.
+
+The site also shows planned prices and works in English, Russian and Kazakh.
+Accuracy has not been measured on a large labelled set yet: see `ml/evaluate_ensemble.py`.
 
 ## Technology Stack
 
@@ -91,6 +93,8 @@ deepfake-detection-platform/
 │   ├── style.css
 │   └── assets/
 │
+├── extension/          Chrome extension
+│
 ├── ml/
 │   ├── experiment_01.md
 │   ├── model.py
@@ -110,15 +114,15 @@ deepfake-detection-platform/
 │   └── verification-and-evaluation-plan.md
 │
 ├── diagrams/
-│   ├── system-architecture.png
-│   └── application-flow.png
+│   ├── system_architecture.png
+│   └── application_flow.png
 │
 ├── screenshots/
 │   ├── homepage.png
-│   ├── how-it-works.png
+│   ├── how_it_works.png
 │   ├── about.png
 │   ├── upload.png
-│   └── ai-result.png
+│   └── ai_result.png
 │
 ├── tests/
 │   └── test-cases.md
@@ -180,56 +184,29 @@ More detailed architectural information is available in:
 8. Frontend displays the result
 ```
 
-## Running the Backend
+## Running
 
-Create and activate a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-Install the required packages:
+One command installs everything and starts the site together with the API:
 
 ```bash
-pip install fastapi uvicorn python-multipart pillow torch torchvision transformers
+bash start.sh
 ```
 
-Navigate to the backend directory:
+The site opens in the browser by itself, on port 8000 or the next free one. On Windows run `start.bat`
+and open http://127.0.0.1:8000. Python 3.10 or newer is required.
+The first start downloads the packages and four models (about 2-3 GB), later starts take under a minute.
 
-```bash
-cd backend
-```
+The backend serves the pages from `frontend/`, so no second server is needed. If the pages are opened
+from a development server on port 5173 or 5500, they use the API on port 8000.
 
-Start the development server:
+| Address | Purpose |
+|---|---|
+| `POST /predict` | one image, form field `image` |
+| `POST /predict-frames` | up to 12 frames of a video or a call, form field `frames` |
+| `POST /scan-url` | `{"url": "https://..."}` |
+| `POST /analyze-talk` | `{"text": "..."}` |
 
-```bash
-uvicorn main:app --reload
-```
-
-The API will be available at:
-
-```text
-http://127.0.0.1:8000
-```
-
-The root endpoint can be used to verify that the backend is running.
-
-## Running the Frontend
-
-The frontend is implemented using HTML, CSS and JavaScript.
-
-The main files are:
-
-```text
-frontend/index.html
-frontend/style.css
-frontend/script.js
-```
-
-The frontend communicates with the FastAPI backend through HTTP requests.
-
-For local development, the frontend can be opened using a local development server or through the development environment used by the team.
+To put the site online see `docs/deploy.md`.
 
 ## Machine Learning
 
@@ -289,6 +266,12 @@ Main test areas include:
 - Backend unavailable state
 - Repeated uploads
 - ML inference errors
+
+Automatic tests of the conversation analyser:
+
+```bash
+venv/bin/python -m unittest discover tests
+```
 
 Test documentation:
 
@@ -366,7 +349,7 @@ Current project tasks cover:
 
 ## Team
 
-### Nariman Nurai — SE-2410
+### Nariman Nurai - SE-2410
 
 Role: Frontend Developer
 
@@ -381,7 +364,7 @@ Main responsibilities:
 
 GitHub: `nuraikaan`
 
-### Omar Moldir — SE-2426
+### Omar Moldir - SE-2426
 
 Role: Machine Learning Developer
 
@@ -395,7 +378,7 @@ Main responsibilities:
 
 GitHub: `mollesskin`
 
-### Talgatova Ayaulym — SE-2427
+### Talgatova Ayaulym - SE-2427
 
 Role: Backend Developer
 
@@ -448,6 +431,12 @@ Planned improvements include:
 5. Analyze false-positive and false-negative cases.
 6. Integrate the evaluated model into the FastAPI backend.
 7. Improve robustness to different image sources and compression levels.
-8. Extend the system to video deepfake detection.
+8. Add a model for face swaps in calls and a voice clone check.
 9. Improve model explainability.
 10. Deploy the application to a production environment.
+
+## Pictures
+
+- The mascot (a fluffy blue chick, one lens of its glasses is a magnifier) was drawn for DeepCheck: `frontend/assets/mascot.webp`.
+- People in the examples: photos by Vitaly Gariev and Detail .co from [Unsplash](https://unsplash.com/license), free for commercial use.
+  The people shown have no connection to DeepCheck, the situations are made up.
