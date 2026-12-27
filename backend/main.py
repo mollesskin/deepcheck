@@ -9,6 +9,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, UnidentifiedImageError
 from detectors import analyze, load_all
 from explain import build_explanation
+from pydantic import BaseModel
+from site_scanner import ScanError, scan_site
 from collections import defaultdict, deque
 from pathlib import Path
 from fastapi import Request
@@ -190,6 +192,56 @@ def predict(request: Request, image: UploadFile = File(...)):
             "The prediction is an estimate, not proof of authenticity."
         ),
     }
+
+
+# ---------------------------------------------------------------- website check
+
+SCAN_LIMIT = 10          # scans allowed per client ...
+SCAN_WINDOW = 10 * 60    # ... in this many seconds
+_scan_log = defaultdict(deque)
+
+SCAN_STATUS = {
+    "invalid_url": 400, "blocked_address": 400, "blocked_port": 400,
+    "dns_failed": 502, "fetch_failed": 502, "http_error": 502,
+    "too_many_redirects": 502, "timeout": 504, "too_large": 413, "not_html": 415,
+}
+
+
+class ScanRequest(BaseModel):
+    url: str
+
+
+@app.post("/scan-url")
+def scan_url(body: ScanRequest, request: Request):
+    """Check the images of a web page. Sync on purpose: runs in a worker thread."""
+    client = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    log = _scan_log[client]
+
+    while log and now - log[0] > SCAN_WINDOW:
+        log.popleft()
+
+    if len(log) >= SCAN_LIMIT:
+        raise HTTPException(status_code=429, detail={"code": "rate_limited"})
+
+    log.append(now)
+
+    try:
+        started = perf_counter()
+        result = scan_site(body.url)
+    except ScanError as error:
+        raise HTTPException(
+            status_code=SCAN_STATUS.get(error.code, 400),
+            detail={"code": error.code, "info": error.detail},
+        )
+    except Exception:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail={"code": "scan_failed"})
+
+    result["processing_time_ms"] = round((perf_counter() - started) * 1000, 2)
+    result["checked_at"] = datetime.now(timezone.utc).isoformat()
+    result["message"] = "The result is an estimate, not proof."
+    return result
 
 
 # The website itself. Mounted last, so the API routes above win.
